@@ -1,0 +1,10 @@
+.border-right-1{
+    border-right: 1px;
+    border-right-style: solid;
+    border-right-color: #bdbdbd;
+}
+
+.caret{
+    right: .5rem;
+    top: 11px;
+}

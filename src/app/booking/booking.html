@@ -1,0 +1,102 @@
+<div class="vh-100 center-wrapper">
+    <div class="media-container grey rounded-3 overflow-hidden z-depth-4">
+        <div class="row mb-0 h-100">
+            <div class="col s4 purple">
+                <ul class="mx-2 white-text font-medium">
+                    <li class="purple lighten-1 rounded-2 overflow-hidden mb-2 px-2 valign-wrapper gap-x-2">
+                        <i class="material-icons ">room_service</i>
+                        <span>
+                        Service Selection<br>
+                        @if(serviceForm.get('service')?.valid){
+                            <small>{{serviceTruncate}}</small>
+                        }
+                        </span>
+                        <span class="purple icon-circle rounded-circle ml-auto">
+                            @if(serviceForm.get('service')?.valid){
+                            <i class="material-icons emerald-text">check_circle</i>
+                            }
+                        </span>
+                    </li>
+                    <li class="purple lighten-1 rounded-2 overflow-hidden mb-2 px-2 valign-wrapper gap-x-2">
+                        <i class="material-icons">calendar_month</i>
+                        <span>
+                        Date & Time<br>
+                        @if(serviceForm.get('date')?.valid){
+                            <small>{{serviceForm.get('date')?.value}}</small>
+                        }
+                        </span>
+                        <span class="purple icon-circle rounded-circle ml-auto">
+                           @if(serviceForm.get('date')?.valid){
+                            <i class="material-icons emerald-text">check_circle</i>
+                            }
+                        </span>
+                    </li>
+                    <li class="purple lighten-1 rounded-2 overflow-hidden mb-2 px-2 valign-wrapper gap-x-2">
+                        <i class="material-icons">person</i>
+                        Your Information
+                        <span class="purple icon-circle rounded-circle ml-auto">
+                            <!-- <i class="material-icons">check_circle</i> -->
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <div class="col s8 deep-purple lighten-5 px-0">
+                @switch(section()){
+                @case(0){
+                <div class="card h-100 m-0 z-depth-0 transparent d-flex cross-axis">
+                    <div class="card-content border-bottom-1 purple-text valign-wrapper">
+                        <h6 class="font-medium m-0">Service Selection</h6>
+                    </div>
+                    <div class="card-content">
+                        <div class="font-medium"><span class="red-text">*</span>Service:</div>
+                        <div class="input-field-outline mt-0">
+                           <app-select-field (valueEmitter)="setService($event)"/>
+                        </div>
+                    </div>
+                    <div class="card-content border-top-1 purple-text valign-wrapper flex-end py-2 mt-auto">
+                        <button class="btn purple z-depth-0 font-medium px-4 rounded-1"
+                            (click)="nextSection()">Continue</button>
+                    </div>
+                </div>
+                }
+                @case(1){
+                <div class="card h-100 m-0 z-depth-0 transparent d-flex cross-axis">
+                    <div class="card-content border-bottom-1 purple-text valign-wrapper gap-x-4">
+                        <button class="btn-floating rounded-1 z-depth-0 nav-btn" (click)=" prevSection()">
+                            <i class="material-icons caret absolute">keyboard_arrow_left</i>
+                        </button>
+                        <h6 class="font-medium m-0">Date & Time</h6>
+                    </div>
+                    <div class="card-content overflow-y-auto content-height" #parentContainer>
+                      <app-date-field (scrollDownEmitter)="scrollToBottom()" (dateEmitter)="setDate($event)"/>
+                    </div>
+                    <div class="card-content border-top-1 purple-text valign-wrapper flex-end py-2">
+                        <button class="btn purple z-depth-0 font-medium px-4 rounded-1"
+                            (click)="nextSection()">Continue</button>
+                    </div>
+                </div>
+                }
+                @case(2){
+                <div class="card h-100 m-0 z-depth-0 transparent d-flex cross-axis">
+                    <div class="card-content border-bottom-1 purple-text valign-wrapper gap-x-4">
+                        <button class="btn-floating rounded-1 z-depth-0 nav-btn" (click)=" prevSection()">
+                            <i class="material-icons caret absolute">keyboard_arrow_left</i>
+                        </button>
+                        <h6 class="font-medium m-0">Your Information</h6>
+                    </div>
+                    <div class="card-content overflow-y-auto">
+                
+                    </div>
+                    <div class="card-content border-top-1 purple-text valign-wrapper flex-end py-2 mt-auto">
+                        <button class="btn purple z-depth-0 font-medium px-4 rounded-1" (click)="nextSection()" disabled>Continue</button>
+                    </div>
+                </div>
+                }
+                @default {
+
+                }
+                }
+            </div>
+        </div>
+    </div>
+</div>

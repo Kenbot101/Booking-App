@@ -1,0 +1,33 @@
+.media-container{
+    width:760px;
+    height: 560px;
+}
+
+.icon-circle{
+    height: 24px;
+    width: 24px;
+}
+
+ul li{
+    min-height:40px;
+}
+
+.border-top-1{
+    border-top-width: 1px;
+    border-top-style: solid;
+}
+
+.border-bottom-1{
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+
+.nav-btn{
+   height:24px;
+   width:24px;
+}
+
+.content-height{
+ height: 447.9px;
+}

@@ -1,0 +1,28 @@
+<div class="relative">
+<input type="text" class="material-outline rounded-1 dropdown-trigger white" data-target="category" placeholder="Select Service" [value]="value">
+<i class="material-icons caret absolute icon-xxs">keyboard_arrow_down</i>
+</div>
+<div id="category" class="dropdown-content rounded-1 py-0">
+    <div class="row m-0">
+        <div class="col s6 px-0 border-right-1">
+            <div class="font-medium ml-2">Category</div>
+            <ul class="menu">
+                @for(category of data; track category?.name){
+                <li (mouseover)="snapshotCategpory(category?.name)"><a class="px-2 d-flex space-between" [class.active]="category?.name == selected_category">{{category?.name}}
+                    <span class="purple-text text-lighten-2">({{category?.service.length}})</span>
+                </a></li>
+                }
+            </ul>
+        </div>
+        <div class="col s6 px-0">
+            <div class="font-medium ml-2">Service</div>
+            <ul class="menu">
+                @for(service of category_service; track service?.name){
+                <li><a class="px-2 d-flex space-between" (click)="selectService(service?.name)"  [class.active]="service?.name == selected_service">{{service?.name}}
+                    <span class="purple-text text-lighten-2">${{service?.price}}</span>
+                </a></li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
